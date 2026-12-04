@@ -13,7 +13,7 @@ export class SimlineApi implements ICredentialType {
 
 	icon: Icon = { light: 'file:../icons/simline.svg', dark: 'file:../icons/simline.dark.svg' };
 
-	documentationUrl = 'https://www.npmjs.com/package/n8n-nodes-simline#credentials';
+	documentationUrl = 'https://www.npmjs.com/package/@simline/n8n-nodes-sms#credentials';
 
 	properties: INodeProperties[] = [
 		{

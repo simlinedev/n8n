@@ -32,7 +32,7 @@
 			},
 			"id": "4c6f1d2e-0a51-4b0e-9a57-6f1f1f6b0002",
 			"name": "Text the customer",
-			"type": "n8n-nodes-simline.simline",
+			"type": "@simline/n8n-nodes-sms.simline",
 			"typeVersion": 1,
 			"position": [240, 0]
 		}

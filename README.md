@@ -1,4 +1,4 @@
-# n8n-nodes-simline
+# @simline/n8n-nodes-sms
 
 This is an n8n community node. It lets you use [Simline](https://simline.dev) in your n8n workflows.
 
@@ -12,7 +12,7 @@ Simline turns your own Android phone (or an iPhone, through Simline for Mac) int
 
 ## Installation
 
-Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) in the n8n community nodes documentation. In n8n: **Settings → Community Nodes → Install**, then enter `n8n-nodes-simline`.
+Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) in the n8n community nodes documentation. In n8n: **Settings → Community Nodes → Install**, then enter `@simline/n8n-nodes-sms`.
 
 You also need a Simline account with a paired phone: install the Android app from [Google Play](https://play.google.com/store/apps/details?id=dev.simline.app) and pair it from [app.simline.dev](https://app.simline.dev).
 

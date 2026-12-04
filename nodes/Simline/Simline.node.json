@@ -1,17 +1,17 @@
 {
-	"node": "n8n-nodes-simline.simline",
+	"node": "@simline/n8n-nodes-sms.simline",
 	"nodeVersion": "1.0",
 	"codexVersion": "1.0",
 	"categories": ["Communication"],
 	"resources": {
 		"credentialDocumentation": [
 			{
-				"url": "https://www.npmjs.com/package/n8n-nodes-simline#credentials"
+				"url": "https://www.npmjs.com/package/@simline/n8n-nodes-sms#credentials"
 			}
 		],
 		"primaryDocumentation": [
 			{
-				"url": "https://www.npmjs.com/package/n8n-nodes-simline"
+				"url": "https://www.npmjs.com/package/@simline/n8n-nodes-sms"
 			}
 		]
 	}

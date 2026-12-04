@@ -1,5 +1,5 @@
 {
-	"name": "n8n-nodes-simline",
+	"name": "@simline/n8n-nodes-sms",
 	"version": "0.1.0",
 	"description": "n8n nodes for Simline: send and receive texts through your own Android phone (or iPhone via a Mac) from your workflows.",
 	"license": "MIT",
@@ -18,7 +18,7 @@
 	},
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/simlinedev/n8n-nodes-simline.git",
+		"url": "git+https://github.com/simlinedev/@simline/n8n-nodes-sms.git",
 		"directory": "integrations/n8n"
 	},
 	"bugs": {

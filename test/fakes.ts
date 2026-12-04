@@ -23,7 +23,7 @@ export type Handler = (request: IHttpRequestOptions) => Reply;
 export const node: INode = {
 	id: 'node-1',
 	name: 'Simline',
-	type: 'n8n-nodes-simline.simline',
+	type: '@simline/n8n-nodes-sms.simline',
 	typeVersion: 1,
 	position: [0, 0],
 	parameters: {},

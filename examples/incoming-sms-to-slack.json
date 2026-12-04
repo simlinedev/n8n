@@ -8,7 +8,7 @@
 			},
 			"id": "8e2a7c1b-3f4d-4a6e-8b2c-1d0e9f8a0001",
 			"name": "Simline Trigger",
-			"type": "n8n-nodes-simline.simlineTrigger",
+			"type": "@simline/n8n-nodes-sms.simlineTrigger",
 			"typeVersion": 1,
 			"position": [0, 0],
 			"webhookId": "2a9d4e7f-1b3c-4d5e-8f60-7a8b9c0d0001"
