@@ -18,7 +18,7 @@
 	},
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/simlinedev/n8n-nodes-simline",
+		"url": "git+https://github.com/simlinedev/n8n-nodes-simline.git",
 		"directory": "integrations/n8n"
 	},
 	"bugs": {
@@ -61,5 +61,9 @@
 	},
 	"peerDependencies": {
 		"n8n-workflow": "*"
+	},
+	"publishConfig": {
+		"access": "public",
+		"provenance": true
 	}
 }
