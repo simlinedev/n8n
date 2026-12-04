@@ -18,7 +18,7 @@
 	},
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/simlinedev/@simline/n8n-nodes-sms.git",
+		"url": "git+https://github.com/simlinedev/n8n-nodes-simline.git",
 		"directory": "integrations/n8n"
 	},
 	"bugs": {
