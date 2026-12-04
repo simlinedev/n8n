@@ -1,17 +1,12 @@
-# Publishes n8n-nodes-simline to npm with a provenance statement when a version tag is pushed.
-#
-# This file only runs from the PUBLIC mirror repository (simlinedev/n8n-nodes-simline), where
-# integrations/n8n is the repository root (see PUBLISHING.md). GitHub ignores it inside the
-# monorepo. n8n requires community nodes to be published from GitHub Actions with npm
-# provenance (since 1 May 2026), and npm only issues provenance for public repositories.
-#
-# npm auth: Trusted Publishing (OIDC, recommended: no secret) or an NPM_TOKEN repository secret.
+# Publishes to npm (with provenance) when package.json has a version that isn't on npm yet,
+# then tags the commit and creates a GitHub release. Bump the version in package.json to release.
+# npm auth: Trusted Publishing (OIDC, no secret) once set up on npmjs.com, or the NPM_TOKEN secret.
 name: Publish
 
 on:
   push:
-    tags:
-      - '*.*.*'
+    branches: [main]
+  workflow_dispatch:
 
 jobs:
   publish:
@@ -19,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       id-token: write # npm provenance (and OIDC Trusted Publishing)
-      contents: read
+      contents: write # tag + GitHub release
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -27,13 +22,32 @@ jobs:
           node-version: 'lts/*'
           cache: npm
           registry-url: 'https://registry.npmjs.org'
-      - name: npm 11.5+ (needed for trusted publishing)
-        run: npm install -g npm@latest
-      - run: npm ci
-      - run: npm test
-      - name: Release (lint, build, npm publish --provenance)
+      - name: Is this version new?
+        id: check
         run: |
-          [ -n "$NPM_TOKEN" ] && npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
+          name=$(node -p "require('./package.json').name"); version=$(node -p "require('./package.json').version")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if npm view "$name@$version" version >/dev/null 2>&1; then echo "new=false" >> "$GITHUB_OUTPUT"; echo "$name@$version is already on npm, nothing to do"; else echo "new=true" >> "$GITHUB_OUTPUT"; fi
+      - name: npm 11.5+ (needed for trusted publishing)
+        if: steps.check.outputs.new == 'true'
+        run: npm install -g npm@latest
+      - if: steps.check.outputs.new == 'true'
+        run: npm ci
+      - if: steps.check.outputs.new == 'true'
+        run: npm test
+      - name: Publish
+        if: steps.check.outputs.new == 'true'
+        run: |
+          if [ -z "$NPM_TOKEN" ]; then rm -f "$NPM_CONFIG_USERCONFIG"; fi
           npm run release
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Tag and GitHub release
+        if: steps.check.outputs.new == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="${{ steps.check.outputs.version }}"
+          git tag "$tag" && git push origin "$tag"
+          gh release create "$tag" --title "$tag" --generate-notes
