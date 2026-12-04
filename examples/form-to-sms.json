@@ -1,0 +1,46 @@
+{
+	"name": "Form → text the customer (Simline)",
+	"nodes": [
+		{
+			"parameters": {
+				"formTitle": "Book a call",
+				"formFields": {
+					"values": [
+						{ "fieldLabel": "Name", "requiredField": true },
+						{ "fieldLabel": "Phone", "placeholder": "+14155550123", "requiredField": true }
+					]
+				},
+				"options": {}
+			},
+			"id": "4c6f1d2e-0a51-4b0e-9a57-6f1f1f6b0001",
+			"name": "On form submission",
+			"type": "n8n-nodes-base.formTrigger",
+			"typeVersion": 2.2,
+			"position": [0, 0],
+			"webhookId": "6b1c9a3e-5d0f-4f61-9b0e-2f5f7e3a0001"
+		},
+		{
+			"parameters": {
+				"resource": "message",
+				"operation": "send",
+				"to": "={{ $json.Phone }}",
+				"body": "=Hi {{ $json.Name }}, thanks for booking! Reply here if anything changes.",
+				"from": "auto",
+				"additionalFields": {
+					"idempotencyKey": "=form-{{ $execution.id }}"
+				}
+			},
+			"id": "4c6f1d2e-0a51-4b0e-9a57-6f1f1f6b0002",
+			"name": "Text the customer",
+			"type": "n8n-nodes-simline.simline",
+			"typeVersion": 1,
+			"position": [240, 0]
+		}
+	],
+	"connections": {
+		"On form submission": {
+			"main": [[{ "node": "Text the customer", "type": "main", "index": 0 }]]
+		}
+	},
+	"settings": { "executionOrder": "v1" }
+}

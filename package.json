@@ -1,0 +1,65 @@
+{
+	"name": "n8n-nodes-simline",
+	"version": "0.1.0",
+	"description": "n8n nodes for Simline: send and receive texts through your own Android phone (or iPhone via a Mac) from your workflows.",
+	"license": "MIT",
+	"homepage": "https://simline.dev/docs",
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"simline",
+		"sms",
+		"text message",
+		"imessage"
+	],
+	"author": {
+		"name": "Simline",
+		"email": "support@simline.dev"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/simlinedev/n8n-nodes-simline",
+		"directory": "integrations/n8n"
+	},
+	"bugs": {
+		"email": "support@simline.dev"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"typecheck": "tsc --noEmit -p tsconfig.test.json",
+		"test": "vitest run",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/SimlineApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/Simline/Simline.node.js",
+			"dist/nodes/SimlineTrigger/SimlineTrigger.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "1.4.2",
+		"@types/node": "^22.20.7",
+		"eslint": "9.32.0",
+		"n8n-workflow": "3.4.1",
+		"prettier": "3.6.2",
+		"release-it": "^21.1.0",
+		"typescript": "5.9.2",
+		"vitest": "^5.1.2"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}
